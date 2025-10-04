@@ -1,0 +1,103 @@
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  justify-content: center;
+  place-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f3e7e9, #e3eeff, #ffffff);
+}
+
+.custom-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #667eea, #764ba2); /* soft purple gradient */
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+/* Container */
+.container {
+  max-width: 600px;
+  min-width: 200px;
+  margin: 50px 10px 50px 10px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Each accordion item */
+.main-section {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Hover effect */
+.main-section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Drawer (header section with question + icon) */
+.drawer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+/* Question text */
+.drawer h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+/* Plus icon */
+.drawer span {
+  font-size: 24px;
+  font-weight: bold;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Rotate + to X when open */
+.main-section.open .drawer span {
+  transform: rotate(45deg);
+  color: #ffeb3b;
+}
+
+/* Answer content */
+.main-section div {
+  padding: 16px 20px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #444;
+  background: #fafafa;
+  animation: slideDown 0.5s ease;
+}
+
+/* Smooth open animation */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
